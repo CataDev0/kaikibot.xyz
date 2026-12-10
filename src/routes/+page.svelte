@@ -3,11 +3,12 @@
 	import OrangeBar from "../components/OrangeBar.svelte";
 	import { Heading } from "flowbite-svelte";
 	import { onMount } from "svelte";
-	import { browser } from "$app/environment";
 	import type { WaifuImJSON } from "../interfaces/IWaifuIm";
+	import { SvelteDate } from "svelte/reactivity";
+	import { resolve } from "$app/paths";
 
 	let { data } = $props();
-	const { INVITE, PUBLIC_SOURCE, CHANGELOG } = data;
+	const { INVITE, PUBLIC_SOURCE, CHANGELOG, IMAGE_API } = data;
 
 	type Img = { url: string; alt: string };
 	let images: Img[] = $state(Array(4).fill({ url: "", alt: "" }));
@@ -34,7 +35,7 @@
 		} 
 		else {
 			try {
-				const res = await fetch("https://cdn.cata.moe/images?IncludedTags=maid&IsNsfw=false&PageSize=4");
+				const res = await fetch(`${IMAGE_API}/images?IncludedTags=maid&IsNsfw=false&PageSize=4`);
 				const json: WaifuImJSON = await res.json();
 
 				if (json.items) {
@@ -45,7 +46,7 @@
 					
 					images = mappedImages;
 
-					const date = new Date();
+					const date = new SvelteDate();
 					date.setTime(date.getTime() + (24 * 60 * 60 * 1000));
  					document.cookie = `${cookieName}=${encodeURIComponent(JSON.stringify(mappedImages))}; expires=${date.toUTCString()}; path=/; SameSite=Lax`;
 				}
@@ -139,21 +140,21 @@
 	>
 		<div class="grid text-accent1">
 			<Heading tag="h2" class="text-accent3 text-left">Kaiki</Heading>
-			<p class="flex-col text-left"><a href={INVITE}>Invite</a></p>
-			<p class="flex-col text-left cursor-pointer"><a href="/commands">Commands</a></p>
+			<p class="flex-col text-left"><a href={INVITE} rel="external">Invite</a></p>
+			<p class="flex-col text-left cursor-pointer"><a href={resolve("/commands")}>Commands</a></p>
 		</div>
 
 		<div class="grid text-accent1">
 			<Heading tag="h2" class="text-accent3 text-left">Selfhosting</Heading>
-			<p class="flex-col text-left"><a href={PUBLIC_SOURCE}>Source code</a></p>
-			<p class="flex-col text-left"><a href="/README.md">Docs and guides</a></p>
+			<p class="flex-col text-left"><a href={PUBLIC_SOURCE} rel="external">Source code</a></p>
+			<p class="flex-col text-left"><a href={resolve("/README.md")} rel="external">Docs and guides</a></p>
 		</div>
 
 		<div class="grid text-accent1">
 			<Heading tag="h2" class="text-accent3 text-left">Utilities</Heading>
-			<p class="flex-col text-left"><a href={CHANGELOG}>Changelog</a></p>
-			<p class="flex-col text-left"><a href="/about">About</a></p>
-			<p class="flex-col text-left"><a href="/contact">Contact</a></p>
+			<p class="flex-col text-left"><a href={CHANGELOG} rel="external">Changelog</a></p>
+			<p class="flex-col text-left"><a href={resolve("/about")} rel="external">About</a></p>
+			<p class="flex-col text-left"><a href={resolve("/contact")} rel="external">Contact</a></p>
 		</div>
 	</div>
 </main>
