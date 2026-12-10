@@ -10,6 +10,7 @@
 	import { Avatar, Heading, Mark } from "flowbite-svelte";
 	import { ArrowUpRightFromSquareOutline } from "flowbite-svelte-icons";
 	import Header from "../components/Header.svelte";
+	import { resolve } from "$app/paths";
 
 	let { data, children } = $props();
 
@@ -37,7 +38,7 @@
 			: "/auth/signin";
 	}
 
-	function isGenericPath(path: string) {
+	function isGenericPath(path: ) {
 		return page.url.pathname === path ? "/" : path;
 	}
 
@@ -97,28 +98,28 @@
 		<span class="truncate">COMMANDS</span>
 	</a>
 	<a
-		href={isGenericPath("/embed")}
+		href={resolve(isGenericPath("/embed"))}
 		aria-current={ariaCurrent("/embed")}
 		class="link_flex layout-btn h-16 md:h-20 border-b-2 text-xl text-accent1 full-width"
 	>
 		<Mark class="bg-primary-600! mr-1">NEW</Mark><span class="truncate">EMBED BUILDER</span>
 	</a>
 	<a
-		href={INVITE}
+		href={INVITE} rel="external"
 		class="link_flex layout-btn invite-link h-16 md:h-20 border-b-2 text-xl text-accent1 full-width"
 	>
 		<span class="truncate">INVITE KAIKI</span>
 		<ArrowUpRightFromSquareOutline size="sm" class="align-top! ml-1 inline-block" />
 	</a>
 	<a
-		href={PUBLIC_SOURCE}
+		href={PUBLIC_SOURCE} rel="external"
 		class="link_flex layout-btn gitlab h-16 md:h-20 border-b-2 text-xl text-accent1 full-width"
 	>
 		<span class="truncate">SOURCE CODE</span>
 		<ArrowUpRightFromSquareOutline size="sm" class="align-top! ml-1 inline-block" />
 	</a>
 	<a
-		href={isDocs()}
+		href={resolve(isDocs())}
 		aria-current={ariaCurrent(isDocs())}
 		class="link_flex layout-btn paypal h-16 md:h-20 border-b-2 text-xl text-accent1 full-width"
 	>
@@ -129,6 +130,6 @@
 {@render children?.()}
 <div class="mt-20"></div>
 <footer class="items-center grid grid-cols-3">
-	<a class="self-center" href={KOFI}><h3>Buy me a ko-fi ☕</h3></a>
+	<a class="self-center" href={KOFI} rel="external"><h3>Buy me a ko-fi ☕</h3></a>
 	<h3 class="flex-col">© Cata 2025</h3>
 </footer>

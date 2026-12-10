@@ -141,7 +141,9 @@
 		<div class="grid text-accent1">
 			<Heading tag="h2" class="text-accent3 text-left">Kaiki</Heading>
 			<p class="flex-col text-left"><a href={INVITE} rel="external">Invite</a></p>
-			<p class="flex-col text-left cursor-pointer"><a href={resolve("/commands")}>Commands</a></p>
+			<p class="flex-col text-left cursor-pointer"><a href={resolve("/commands")} rel="external">Commands</a></p>
+			<p class="flex-col text-left cursor-pointer"><a href={resolve("/privacy")} rel="external">Privacy Policy</a></p>
+			<p class="flex-col text-left cursor-pointer"><a href={resolve("/terms")} rel="external">Terms and Conditions</a></p>
 		</div>
 
 		<div class="grid text-accent1">
