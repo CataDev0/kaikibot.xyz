@@ -7,16 +7,18 @@
 	import { fade, slide } from "svelte/transition";
 	import PageLoader from "../components/PageLoader.svelte";
 	import Capitalize from "../methods/Capitalize";
-	import { Avatar, Heading, Mark } from "flowbite-svelte";
+	import { Avatar, Mark } from "flowbite-svelte";
 	import { ArrowUpRightFromSquareOutline } from "flowbite-svelte-icons";
 	import Header from "../components/Header.svelte";
 	import { resolve } from "$app/paths";
+	import type { ResolvedPathname } from "$app/types";
 
 	let { data, children } = $props();
 
+	// svelte-ignore state_referenced_locally
 	const { DISCORD, INVITE, KOFI, PUBLIC_SOURCE } = data;
 
-	let user = $state(data.session?.user);
+	let user = $derived(data.session?.user);
 
 	beforeNavigate(() => {
 		navigationState.set(KaikiNavigationState.loading);
@@ -32,17 +34,11 @@
 			: "/README.md";
 	}
 
-	function isDash() {
-		return user
-			? !!page.url.pathname.match("/dashboard")?.length ? "/" : "/dashboard"
-			: "/auth/signin";
-	}
-
-	function isGenericPath(path: ) {
+	function isGenericPath(path: ResolvedPathname): ResolvedPathname {
 		return page.url.pathname === path ? "/" : path;
 	}
 
-	function ariaCurrent(path: string): "page" | undefined {
+	function ariaCurrent(path: ResolvedPathname): "page" | undefined {
 		return isGenericPath(path) === "/" ? "page" : undefined;
 	}
 </script>
@@ -72,7 +68,7 @@
 
 		<div class="big_title">
 			<h1 class="mt-10 mb-5 font-bold text-accent1 text-6xl lg:text-8xl text-center">
-				<a class="text-center" href="/">KAIKIBOT</a>
+				<a class="text-center" href={resolve("/")}>KAIKIBOT</a>
 			</h1>
 			<h2 class="text-2xl mt-5 mb-10 text-accent1 text-center">
 				Your
@@ -84,14 +80,14 @@
 {/if}
 <nav class="flex justify-evenly gap-1 smol overflow-hidden">
 	<a
-		href={DISCORD}
+		href={DISCORD} rel="external"
 		class="link_flex layout-btn h-16 md:h-20 border-b-2 text-accent1 text-xl full-width"
 	>
 		<span class="truncate">SUPPORT SERVER</span>
 		<ArrowUpRightFromSquareOutline size="sm" class="align-top! ml-1 inline-block" />
 	</a>
 	<a
-		href={isGenericPath("/commands")}
+		href={resolve(isGenericPath("/commands"))}
 		aria-current={ariaCurrent("/commands")}
 		class="link_flex layout-btn h-16 md:h-20 border-b-2 text-xl text-accent1 full-width"
 	>
